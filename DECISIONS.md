@@ -1,2 +1,3 @@
 - 12/25: Store raw scores, not a winner. The scores already tell me who won.
 - 12/25: Using POR for Portland everywhere. Previous project used a different code (PDX).
+- 12/25: Unknown main team stops everything. Unknown opponents only affect their own entry, so good results still come through.

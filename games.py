@@ -22,15 +22,15 @@ games = [
 
 teams = ['CON', 'NYL', 'GSV', 'SEA', 'WAS', 'TOR', 'DAL', 'IND', 'PHX', 'LVA', 'ATL', 'MIN', 'CHI', 'POR', 'LAS']
 
-def get_record(team_name, games):
-    if team_name not in teams:
-        return {'error': f"Unknown team name: {team_name}. Valid team names: {teams}"}
-    team_games = [game for game in games if game['away'] == team_name or game['home'] == team_name]
+def get_record(team, games):
+    if team not in teams:
+        return {'error': f"Unknown team name: {team}. Valid team names: {teams}"}
+    team_games = [game for game in games if game['away'] == team or game['home'] == team]
     wins = 0
     for tgame in team_games:
-        if tgame['away'] == team_name and tgame['away_score'] > tgame['home_score']:
+        if tgame['away'] == team and tgame['away_score'] > tgame['home_score']:
             wins += 1
-        elif tgame['home'] == team_name and tgame['home_score'] > tgame['away_score']:
+        elif tgame['home'] == team and tgame['home_score'] > tgame['away_score']:
             wins += 1
 
     losses = len(team_games) - wins
@@ -64,4 +64,18 @@ assert get_head_to_head('GSV', 'SEA', games) == {'GSV': 1, 'SEA': 0}
 assert 'error' in get_head_to_head('XYZ', 'SEA', games)
 assert get_head_to_head('GSV', 'MIN', games) == {'GSV': 0, 'MIN': 0}
 assert get_head_to_head('GSV', 'CHI', games) == {'GSV': 0, 'CHI': 1}
+print("All tests passed!")
+
+
+def get_records_by_opponent(team, opponents, games):
+    if team not in teams:
+        return {'error': f"Unknown team name: {team}. Valid team names: {teams}"}
+    records = {}
+    for opponent in opponents:
+        records[opponent] = get_head_to_head(team, opponent, games)
+    return records
+
+assert get_records_by_opponent('GSV', ['SEA', 'PHX', 'CHI', 'MIN'], games) == {'SEA': {'GSV': 1, 'SEA': 0}, 'PHX': {'GSV': 1, 'PHX': 0}, 'CHI': {'GSV': 0, 'CHI': 1}, 'MIN': {'GSV': 0, 'MIN': 0}}
+assert get_records_by_opponent('GSV', ['SEA', 'XYZ', 'CHI'], games) == {'SEA': {'GSV': 1, 'SEA': 0}, 'XYZ': {'error': "Unknown team name(s): ['XYZ']. Valid team names: ['CON', 'NYL', 'GSV', 'SEA', 'WAS', 'TOR', 'DAL', 'IND', 'PHX', 'LVA', 'ATL', 'MIN', 'CHI', 'POR', 'LAS']"}, 'CHI': {'GSV': 0, 'CHI': 1}}
+assert get_records_by_opponent('XYZ', ['SEA', 'PHX', 'CHI'], games) == {'error': "Unknown team name: XYZ. Valid team names: ['CON', 'NYL', 'GSV', 'SEA', 'WAS', 'TOR', 'DAL', 'IND', 'PHX', 'LVA', 'ATL', 'MIN', 'CHI', 'POR', 'LAS']"}
 print("All tests passed!")
