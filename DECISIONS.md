@@ -1,0 +1,2 @@
+- 12/25: Store raw scores, not a winner. The scores already tell me who won.
+- 12/25: Using POR for Portland everywhere. Previous project used a different code (PDX).
