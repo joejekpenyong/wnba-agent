@@ -20,7 +20,23 @@ games = [
     {'away': 'NYL', 'home': 'POR', 'away_score': 100, 'home_score': 82, 'date': '2026-05-14'}
 ]
 
-for game in games:
-    if game['away'] == 'GSV' or game['home'] == 'GSV':
-        print(f"Game on {game['date']}: {game['away']} vs {game['home']} - Score: {game['away_score']}:{game['home_score']}")
-        
+teams = ['CON', 'NYL', 'GSV', 'SEA', 'WAS', 'TOR', 'DAL', 'IND', 'PHX', 'LVA', 'ATL', 'MIN', 'CHI', 'POR', 'LAS']
+
+def get_record(team_name, games):
+    if team_name not in teams:
+        return {'error': f"Unknown team name: {team_name}. Valid team names: {teams}"}
+    team_games = [game for game in games if game['away'] == team_name or game['home'] == team_name]
+    wins = 0
+    for tgame in team_games:
+        if tgame['away'] == team_name and tgame['away_score'] > tgame['home_score']:
+            wins += 1
+        elif tgame['home'] == team_name and tgame['home_score'] > tgame['away_score']:
+            wins += 1
+
+    losses = len(team_games) - wins
+
+    return {'wins': wins, 'losses': losses}
+
+assert get_record('GSV', games) == {'wins': 2, 'losses': 1}
+assert get_record('XYZ', games) == {'error': "Unknown team name: XYZ. Valid team names: ['CON', 'NYL', 'GSV', 'SEA', 'WAS', 'TOR', 'DAL', 'IND', 'PHX', 'LVA', 'ATL', 'MIN', 'CHI', 'POR', 'LAS']"}
+print("All tests passed!")
