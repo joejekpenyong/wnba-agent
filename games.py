@@ -40,3 +40,26 @@ def get_record(team_name, games):
 assert get_record('GSV', games) == {'wins': 2, 'losses': 1}
 assert get_record('XYZ', games) == {'error': "Unknown team name: XYZ. Valid team names: ['CON', 'NYL', 'GSV', 'SEA', 'WAS', 'TOR', 'DAL', 'IND', 'PHX', 'LVA', 'ATL', 'MIN', 'CHI', 'POR', 'LAS']"}
 print("All tests passed!")
+
+def get_head_to_head(team1, team2, games):
+    if team1 not in teams or team2 not in teams:
+        return {'error': f"Unknown team name(s): {team1}, {team2}. Valid team names: {teams}"}
+    head_to_head_games = [game for game in games if (game['away'] == team1 and game['home'] == team2) or (game['away'] == team2 and game['home'] == team1)]
+    wins_team1 = 0
+    wins_team2 = 0
+    for game in head_to_head_games:
+        if game['away'] == team1 and game['away_score'] > game['home_score']:
+            wins_team1 += 1
+        elif game['home'] == team1 and game['home_score'] > game['away_score']:
+            wins_team1 += 1
+        elif game['away'] == team2 and game['away_score'] > game['home_score']:
+            wins_team2 += 1
+        elif game['home'] == team2 and game['home_score'] > game['away_score']:
+            wins_team2 += 1
+
+    return {team1: wins_team1, team2: wins_team2}
+
+assert get_head_to_head('GSV', 'SEA', games) == {'GSV': 1, 'SEA': 0}
+assert get_head_to_head('XYZ', 'SEA', games) == {'error': "Unknown team name(s): XYZ, SEA. Valid team names: ['CON', 'NYL', 'GSV', 'SEA', 'WAS', 'TOR', 'DAL', 'IND', 'PHX', 'LVA', 'ATL', 'MIN', 'CHI', 'POR', 'LAS']"}
+assert get_head_to_head('GSV', 'MIN', games) == {'GSV': 0, 'MIN': 0}
+print("All tests passed!")
