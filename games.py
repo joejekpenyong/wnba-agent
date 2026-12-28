@@ -22,12 +22,16 @@ games = [
 
 teams = ['CON', 'NYL', 'GSV', 'SEA', 'WAS', 'TOR', 'DAL', 'IND', 'PHX', 'LVA', 'ATL', 'MIN', 'CHI', 'POR', 'LAS']
 
-def get_record(team, games):
+def get_record(team, games, start_date=None, end_date=None):
     if team not in teams:
         return {'error': f"Unknown team name: {team}. Valid team names: {teams}"}
     wins = 0
     losses = 0
     for game in games:
+        if start_date is not None and game['date'] < start_date:
+            continue
+        if end_date is not None and game['date'] > end_date:
+            continue
         if game['home'] == team:
             if game['home_score'] > game['away_score']:
                 wins += 1
@@ -42,6 +46,8 @@ def get_record(team, games):
 
 assert get_record('GSV', games) == {'wins': 2, 'losses': 1}
 assert 'error' in get_record('XYZ', games).keys()
+assert get_record('GSV', games, start_date="2026-05-08", end_date="2026-05-10") == {"wins": 2, "losses": 0}
+assert get_record('GSV', games, start_date="2026-05-13", end_date="2026-05-13") == {"wins": 0, "losses": 1}
 print("All tests passed!")
 
 def get_head_to_head(team1, team2, games):
