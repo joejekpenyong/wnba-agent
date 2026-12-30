@@ -104,5 +104,6 @@ def ask(question):
 
     return response.output_text
 
-answer = ask("Which team has the most wins so far, and what's their record against Portland?")
-print("RETURNED:", answer)
+if __name__ == "__main__":
+    answer = ask("What is GSV's record?")
+    print("RETURNED:", answer)
