@@ -4,3 +4,4 @@
 - 12/26: A team against itself is skipped in a list, but is an error when asked for directly. In a list it's harmless; asked directly, it's a mistake the model should hear about.
 - 12/26: Rewrote get_record to count losses directly. The old way called any game that wasn't a win a loss, even unplayed ones.
 - 12/27: The same date question gave different readings on different runs. I need a default in the system prompt, and tests that run more than once.
+- 12/28: Web search got GSV's record vs playoff teams wrong (17-7, actually 14-8). It mixed in playoff games and missed one. Counting belongs in code.
