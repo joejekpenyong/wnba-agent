@@ -5,3 +5,4 @@
 - 12/26: Rewrote get_record to count losses directly. The old way called any game that wasn't a win a loss, even unplayed ones.
 - 12/27: The same date question gave different readings on different runs. I need a default in the system prompt, and tests that run more than once.
 - 12/28: Web search got GSV's record vs playoff teams wrong (17-7, actually 14-8). It mixed in playoff games and missed one. Counting belongs in code.
+- 12/30: "Most wins, and record vs Portland": 4/5 in the eval, 4/7 counting earlier runs. Every miss picked 2-0 teams over 3-1 New York. Before get_standings.
