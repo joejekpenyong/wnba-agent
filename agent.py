@@ -21,7 +21,26 @@ def show(response, label):
             print("OTHER:", item.type)
     print("TOKENS:", response.usage.input_tokens, "in,", response.usage.output_tokens, "out")
 
-messages=[{"role": "user", "content": "How has Golden State done against Seattle, Phoenix and Chicago?"}]
+first_date = min(game["date"] for game in games)
+last_date = max(game["date"] for game in games)
+
+SYSTEM_PROMPT = f"""
+You help WNBA writers and fans explore how teams performed and what would have to
+happen for a team to win the title, using only 2026 regular season results.
+
+Your data covers games from {first_date} to {last_date}.
+
+- Use the tools for every record or result. Never answer from memory.
+- State the dates your answer covers. If the question goes beyond them, say so.
+- A record "on" a date means the team's standing as of that date, counting all
+  games up to and including it. Say "as of" in the answer.
+- You have no data on players, injuries, trades or betting odds, and you can't
+  calculate title chances yet. If asked, say so and offer something you can do.
+- If a question isn't about the WNBA, say it's outside what you cover.
+- Give the answer first, in two or three sentences.
+"""
+
+messages = [{"role": "user", "content": "How has Golden State done against Seattle, Phoenix and Chicago?"}]
 
 MAX_TURNS = 5
 
@@ -30,6 +49,7 @@ for turn in range(MAX_TURNS):
         model="gpt-6-luna",
         tools=tools,
         reasoning={"summary": "auto"},
+        instructions=SYSTEM_PROMPT,
         input=messages
     )
     show(response, label=f"Turn {turn}")
